@@ -1,5 +1,5 @@
 // Keeps the app working with a weak or no connection after the first visit.
-const CACHE = 'frame-maker-v1';
+const CACHE = 'frame-maker-v2';
 const FILES = ['./', './index.html', './logo.png', './teacher.jpg', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Frame Maker">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="claude:search" content="A phone-first app, styled like iOS, that makes a 1920x1080 frame for a maths lesson video. Type the topic and any course line, and the frame is drawn with a logo, teacher photo, doodle background and a green-screen area, ready to save to Photos. Also known as a video overlay or thumbnail maker.">
+<meta name="claude:search" content="A phone-first app, styled like iOS, that makes a 1920x1080 frame for a maths lesson video. Type the topic and any course line, pick a lavender, orange or red background, and the frame is drawn with a logo, teacher photo, doodle background and a green-screen area, ready to save to Photos. Also known as a video overlay or thumbnail maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
@@ -60,6 +60,13 @@ button,input{font:inherit;color:inherit}
 .chips button:nth-child(3){background:light-dark(#D7F0E4,#1C3A2E);color:light-dark(#1E5A3F,#BFEBD4)}
 .chips button[aria-pressed=true]{border-color:currentColor}
 .chips svg{display:none}.chips button[aria-pressed=true] svg{display:block}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.theme{display:grid;justify-items:center;gap:8px;padding:14px 8px;background:var(--card);border-radius:14px;cursor:pointer;font-size:15px;font-weight:600;border:2px solid transparent}
+.theme input{position:absolute;opacity:0;pointer-events:none}
+.theme i{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.theme:has(input:checked){border-color:var(--ink)}
+.theme:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.theme:active{transform:scale(.97)}
 .chips button:active{transform:scale(.97)}
 </style>
 <section aria-label="Preview">
@@ -84,6 +91,13 @@ button,input{font:inherit;color:inherit}
 <p class="head" id="h-teacher">Teacher</p>
 <div class="group">
 <label class="row"><input type="text" id="teacher" aria-labelledby="h-teacher" value="Hur Abbas" placeholder="Name"></label>
+</div>
+
+<p class="head" id="h-bg" style="margin-top:28px">Background</p>
+<div class="themes" role="radiogroup" aria-labelledby="h-bg">
+<label class="theme"><input type="radio" name="theme" value="lavender" checked><i style="background:#C3CDF2"></i>Lavender</label>
+<label class="theme"><input type="radio" name="theme" value="orange"><i style="background:#F7963B"></i>Orange</label>
+<label class="theme"><input type="radio" name="theme" value="red"><i style="background:#E0443E"></i>Red</label>
 </div>
 </form>
 </main>
@@ -128,13 +142,16 @@ let saved=null;
 try{saved=JSON.parse(localStorage.getItem('mwh-frame')||'null')}catch(e){}
 if(saved){
   if(saved.teacher)$('teacher').value=saved.teacher;
+  const r=document.querySelector(`[name=theme][value="${saved.theme}"]`);if(r)r.checked=true;
   if(typeof saved.course==='string')$('course').value=saved.course.replace(/ · /g,' | ');
 }
 const courseText=()=>$('course').value.trim();
 mark();
 $('course').addEventListener('input',mark);
 
-const W=1920,H=1080,ACC='#F5CF5B',BG='#C3CDF2',INK='#1E2547',SOFT='#4F5A80';
+const W=1920,H=1080,INK='#1E2547',SOFT='#4F5A80';
+const THEMES={lavender:{bg:'#C3CDF2',acc:'#F5CF5B'},orange:{bg:'#F7963B',acc:'#FFFFFF',sh:'rgba(110,40,0,.22)'},red:{bg:'#E0443E',acc:'#FFFFFF',sh:'rgba(100,10,10,.24)'}};
+let ACC,BG,SH;
 const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 const rr=(x,a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
 let logo,photo,tile,blob,url='',timer;
@@ -151,13 +168,14 @@ function makeTile(){
   return t;
 }
 function card(x,a,b,w,h,r,ri){
-  x.save();x.shadowColor='rgba(30,37,71,.18)';x.shadowBlur=40;x.shadowOffsetY=18;
+  x.save();x.shadowColor=SH;x.shadowBlur=40;x.shadowOffsetY=18;
   x.fillStyle=ACC;rr(x,a,b,w,h,r);x.fill();x.restore();
   x.fillStyle='#fff';rr(x,a+12,b+12,w-24,h-24,ri);x.fill();
 }
 function render(){
   const title=$('title').value.trim(),course=courseText(),teacher=$('teacher').value.trim();
-  try{localStorage.setItem('mwh-frame',JSON.stringify({course,teacher}))}catch(e){}
+  const theme=document.querySelector('[name=theme]:checked').value;({bg:BG,acc:ACC}=THEMES[theme]);SH=THEMES[theme].sh||'rgba(30,37,71,.18)';
+  try{localStorage.setItem('mwh-frame',JSON.stringify({course,teacher,theme}))}catch(e){}
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle=BG;x.fillRect(0,0,W,H);
   x.fillStyle=x.createPattern(tile,'repeat');x.fillRect(0,0,W,H);
@@ -185,6 +203,7 @@ function render(){
 }
 function queue(){clearTimeout(timer);timer=setTimeout(()=>{if(tile)render()},200)}
 ['title','course','teacher'].forEach(id=>$(id).addEventListener('input',queue));
+document.querySelectorAll('[name=theme]').forEach(r=>r.addEventListener('change',()=>{if(tile)render()}));
 $('f').addEventListener('submit',e=>{e.preventDefault();document.activeElement.blur()});
 
 (async()=>{
