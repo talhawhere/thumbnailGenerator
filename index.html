@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#E9EDFB">
+<title>Anishba Irfan Frame Maker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Frame Maker">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="claude:search" content="A phone-first app, styled like iOS, that makes a 1920x1080 frame for a maths lesson video. Type the topic and any course line, and the frame is drawn with a logo, teacher photo, doodle background and a green-screen area, ready to save to Photos. Also known as a video overlay or thumbnail maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#E9EDFB,#12163A);--card:light-dark(#fff,#1E2450);--ink:light-dark(#1E2547,#EEF1FB);--muted:light-dark(#566085,#AEB7DD);--line:light-dark(rgba(30,37,71,.14),rgba(238,241,251,.16));--blue:light-dark(#3B4A8C,#C3CDF2);--acc:#F5CF5B;--tint:light-dark(#FCEFC7,#3A3624);--bar:light-dark(rgba(233,237,251,.82),rgba(18,22,58,.78));--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 112px) max(16px,env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:14px;padding:8px 4px 20px}
+.icon{width:60px;height:60px;flex:none;border-radius:14px;background:var(--acc);display:grid;place-items:center;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.brand p{margin:0;font-size:15px;font-weight:600;color:var(--muted)}
+.brand h1{margin:0;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.brand small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+</style>
+<main class="app">
+<header class="brand">
+<div class="icon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#1E2547" stroke-width="2.6" stroke-linejoin="round"><rect x="3" y="6" width="28" height="22" rx="5"/><rect x="8" y="11" width="18" height="12" rx="2" fill="#1E2547" stroke="none" opacity=".18"/></svg></div>
+<div>
+<p>Anishba Irfan</p>
+<h1>Frame Maker</h1>
+<small>by Twix</small>
+</div>
+</header>
+
+<style>
+.preview{background:var(--acc);border-radius:16px;padding:6px;margin-bottom:8px}
+#out{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:9px;background:#C3CDF2}
+.note{font-size:13px;color:var(--muted);margin:6px 16px 28px}
+.head{font-size:13px;color:var(--muted);margin:0 16px 6px;text-transform:none}
+.group{background:var(--card);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 16px;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--line)}
+.row input[type=text]{flex:1;border:0;background:transparent;padding:12px 0;font-size:17px;outline:none}
+.row input[type=text]::placeholder{color:var(--muted);opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 4px 0}
+.chips button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1.5px solid transparent;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,background-color .2s,color .2s}
+.chips button:nth-child(1){background:light-dark(#FCEFC7,#3A3420);color:light-dark(#6B5310,#FCE7A8)}
+.chips button:nth-child(2){background:light-dark(#CFD8F7,#283163);color:light-dark(#2E3A7A,#DDE3FA)}
+.chips button:nth-child(3){background:light-dark(#D7F0E4,#1C3A2E);color:light-dark(#1E5A3F,#BFEBD4)}
+.chips button[aria-pressed=true]{border-color:currentColor}
+.chips svg{display:none}.chips button[aria-pressed=true] svg{display:block}
+.chips button:active{transform:scale(.97)}
+</style>
+<section aria-label="Preview">
+<div class="preview"><img id="out" alt="Your finished frame, 1920 by 1080"></div>
+<p class="note">This updates as you type.</p>
+</section>
+
+<form id="f" autocomplete="off">
+<p class="head" id="h-topic">What's the video about?</p>
+<div class="group">
+<label class="row"><input type="text" id="title" aria-labelledby="h-topic" value="Solving Equations Involving Logs" placeholder="e.g. Solving quadratic equations" enterkeyhint="done"></label>
+</div>
+<p class="note">Long titles shrink to fit.</p>
+
+<p class="head" id="h-course">Course</p>
+<div class="group">
+<label class="row"><input type="text" id="course" aria-labelledby="h-course" value="O-Level &amp; IGCSE | Additional Maths" placeholder="e.g. O-Level | Physics"></label>
+</div>
+<div class="chips" id="chips" aria-label="Quick picks"></div>
+<p class="note">Write whatever you like, or tap a quick pick. It shows in small letters above the title.</p>
+
+<p class="head" id="h-teacher">Teacher</p>
+<div class="group">
+<label class="row"><input type="text" id="teacher" aria-labelledby="h-teacher" value="Hur Abbas" placeholder="Name"></label>
+</div>
+</form>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 12px) max(16px,env(safe-area-inset-left));background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line)}
+.dock button{display:block;width:100%;max-width:528px;margin:0 auto;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:#1E2547;font-size:17px;font-weight:700;cursor:pointer;transition:transform .15s}
+.dock button:active{transform:scale(.97)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--card);border-radius:14px 14px 0 0;padding:8px 16px calc(env(safe-area-inset-bottom) + 20px);transform:translateY(105%);visibility:hidden;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s .45s}
+.open .scrim{opacity:1;pointer-events:auto}.open .sheet{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.top h2{margin:0;font-size:17px;font-weight:600}
+.top button{border:0;background:none;color:var(--blue);font-size:17px;font-weight:600;min-height:44px;padding:0 4px;cursor:pointer}
+#big{display:block;width:100%;height:auto;border-radius:10px;margin:8px 0 14px;-webkit-touch-callout:default}
+.sheet p{margin:0;font-size:15px;color:var(--muted);text-align:center}
+#msg{min-height:22px;margin-top:6px}
+</style>
+<div class="dock"><button id="go" type="button">Save frame</button></div>
+<div id="modal" aria-hidden="true">
+<div class="scrim" id="scrim"></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="grab" aria-hidden="true"></div>
+<div class="top"><h2 id="sheetTitle">Your frame</h2><button type="button" id="done">Done</button></div>
+<img id="big" alt="Your finished frame, ready to save">
+<p id="how">Press and hold the picture, then tap Save to Photos.</p>
+<p id="msg" aria-live="polite"></p>
+</div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const presets=['O-Level & IGCSE | Additional Maths','O-Level & IGCSE | Mathematics','A-Level | Mathematics'];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('chips').innerHTML=presets.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>${esc(p)}</button>`).join('');
+const mark=()=>document.querySelectorAll('#chips button').forEach((b,i)=>b.setAttribute('aria-pressed',String($('course').value.trim()===presets[i])));
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('course').value=presets[b.dataset.i];mark();queue()});
+
+let saved=null;
+try{saved=JSON.parse(localStorage.getItem('mwh-frame')||'null')}catch(e){}
+if(saved){
+  if(saved.teacher)$('teacher').value=saved.teacher;
+  if(typeof saved.course==='string')$('course').value=saved.course.replace(/ · /g,' | ');
+}
+const courseText=()=>$('course').value.trim();
+mark();
+$('course').addEventListener('input',mark);
+
+const W=1920,H=1080,ACC='#F5CF5B',BG='#C3CDF2',INK='#1E2547',SOFT='#4F5A80';
+const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const rr=(x,a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+let logo,photo,tile,blob,url='',timer;
+
+function makeTile(){
+  const t=document.createElement('canvas');t.width=360;t.height=360;const x=t.getContext('2d');
+  x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=2.5;x.lineCap='round';x.lineJoin='round';
+  ['M110 300 q15 -24 30 0 t30 0 t30 0','M120 64 l50 0 l-50 -42 z','M120 54 l10 0 l0 10','M318 40 l17 0','M176 252 a34 34 0 0 1 68 0 z','M210 252 l0 -8 M186 238 l6 4 M234 238 l-6 4','M300 290 l30 0 l0 30 l-30 0 z','M300 290 l12 -12 l30 0 l0 30 l-12 12 M330 290 l12 -12']
+    .forEach(d=>x.stroke(new Path2D(d)));
+  x.beginPath();x.arc(318,40,17,0,Math.PI*2);x.stroke();
+  x.fillStyle='rgba(255,255,255,.62)';
+  [['sin',22,58,44,-12],['cos',212,100,44,8],['tan',34,214,44,-6],['π',292,218,54,0],['x²',150,168,40,0],['√x',200,340,40,-8],['θ',24,330,44,0]]
+    .forEach(([s,a,b,z,r])=>{x.save();x.translate(a,b);x.rotate(r*Math.PI/180);x.font=`600 ${z}px Caveat, cursive`;x.fillText(s,0,0);x.restore()});
+  return t;
+}
+function card(x,a,b,w,h,r,ri){
+  x.save();x.shadowColor='rgba(30,37,71,.18)';x.shadowBlur=40;x.shadowOffsetY=18;
+  x.fillStyle=ACC;rr(x,a,b,w,h,r);x.fill();x.restore();
+  x.fillStyle='#fff';rr(x,a+12,b+12,w-24,h-24,ri);x.fill();
+}
+function render(){
+  const title=$('title').value.trim(),course=courseText(),teacher=$('teacher').value.trim();
+  try{localStorage.setItem('mwh-frame',JSON.stringify({course,teacher}))}catch(e){}
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle=BG;x.fillRect(0,0,W,H);
+  x.fillStyle=x.createPattern(tile,'repeat');x.fillRect(0,0,W,H);
+  card(x,258,56,1403,132,36,24);
+  x.drawImage(logo,298,80,169,84);
+  x.fillStyle='#D5DBF1';x.fillRect(491,90,2,64);
+  x.save();x.beginPath();x.arc(1577,122,44,0,Math.PI*2);x.fillStyle=ACC;x.fill();
+  x.beginPath();x.arc(1577,122,40,0,Math.PI*2);x.clip();x.drawImage(photo,1537,82,80,80);x.restore();
+  x.textAlign='right';x.textBaseline='middle';
+  x.font='600 24px Inter, sans-serif';x.fillStyle=INK;x.fillText(teacher,1517,122);
+  const maxW=1517-x.measureText(teacher).width-24-517;
+  x.textAlign='left';
+  x.font='600 18px Inter, sans-serif';x.fillStyle=SOFT;
+  if('letterSpacing' in x)x.letterSpacing='1.44px';
+  x.fillText(course.toUpperCase(),517,98);
+  if('letterSpacing' in x)x.letterSpacing='0px';
+  let z=36;x.fillStyle=INK;
+  do{x.font=`700 ${z}px 'Space Grotesk', Inter, sans-serif`}while(x.measureText(title).width>maxW&&--z>24);
+  let t=title;while(t.length>1&&x.measureText(t).width>maxW)t=t.slice(0,-2)+'…';
+  x.fillText(t,517,136);
+  card(x,258,212,1403,812,40,28);
+  x.fillStyle='#00FF00';rr(x,284,238,1351,760,26);x.fill();
+  url=c.toDataURL('image/png');$('out').src=url;
+  c.toBlob(b=>{blob=b},'image/png');
+}
+function queue(){clearTimeout(timer);timer=setTimeout(()=>{if(tile)render()},200)}
+['title','course','teacher'].forEach(id=>$(id).addEventListener('input',queue));
+$('f').addEventListener('submit',e=>{e.preventDefault();document.activeElement.blur()});
+
+(async()=>{
+  try{await Promise.all(['600 44px Caveat','600 18px Inter','500 16px Inter','700 36px "Space Grotesk"'].map(f=>document.fonts.load(f)))}catch(e){}
+  [logo,photo]=await Promise.all([load('logo.png'),load('teacher.jpg')]);
+  tile=makeTile();render();
+})();
+
+let dl=null;
+(async()=>{dl=window.claude&&claude.use?await claude.use('downloads'):null})();
+
+const modal=$('modal');
+const open=()=>{$('big').src=url;$('msg').textContent='';modal.classList.add('open');modal.setAttribute('aria-hidden','false');$('done').focus()};
+const close=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');$('go').focus()};
+$('done').addEventListener('click',close);$('scrim').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+
+$('go').addEventListener('click',async()=>{
+  if(!url)return;
+  const name=($('title').value.trim()||'frame').replace(/[^A-Za-z0-9 _-]+/g,'').trim().replace(/\s+/g,'-')+'-frame.png';
+  if(dl&&blob){
+    try{await dl.save({filename:name,data:blob});return}
+    catch(e){if(e&&e.code==='declined')return}
+  }
+  if(blob&&window.top===window){
+    const file=new File([blob],name,{type:'image/png'});
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==='AbortError')return}
+    }else{
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return;
+    }
+  }
+  open();
+});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
