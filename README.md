@@ -1,4 +1,4 @@
-# Anishba Irfan Frame Maker
+# Frame Maker
 
 A small phone app that makes the 1920×1080 MathsWithHur lesson frame with a green screen. It's a plain static site: no server, no build step, no database.
 
